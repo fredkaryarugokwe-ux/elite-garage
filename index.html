@@ -506,7 +506,7 @@
     <div class="promo-banner" style="margin-top: 3rem;">
       <div>
         <h3>First service? <span>10% OFF</span> for new customers</h3>
-        <p style="opacity:0.85;">Mention “ELITE10” when booking your first repair or maintenance.</p>
+        <p style="opacity:0.85;">Mention "ELITE10" when booking your first repair or maintenance.</p>
       </div>
       <a href="#contact" class="btn btn-dark" style="background:#f4b942; color:#0b1b1e;">Claim Discount →</a>
     </div>
@@ -517,7 +517,7 @@
 <section id="contact" class="section">
   <div class="container">
     <div class="section-title">Get in Touch</div>
-    <div class="section-sub">Schedule a visit, ask a question, or just drop by — we’re here.</div>
+    <div class="section-sub">Schedule a visit, ask a question, or just drop by — we're here.</div>
     <div class="contact-flex">
       <div class="contact-info">
         <h3><i class="fas fa-map-marker-alt" style="color:#f4b942;"></i> Our Garage</h3>
@@ -527,7 +527,7 @@
         </div>
         <div class="contact-detail">
           <i class="fas fa-phone-alt"></i>
-          <span>+256 201013209</span>
+          <span>+256 775738994 (WhatsApp) / +256 201013209</span>
         </div>
         <div class="contact-detail">
           <i class="fas fa-envelope"></i>
@@ -535,8 +535,8 @@
         </div>
         <div class="contact-detail">
           <i class="fas fa-clock"></i>
-          <span>Mon-Fri: 8:00am – 7:00pm 
-		  <br> Sat: 9:00am – 5:00pm | Sun: Closed</span>
+          <span>Mon-Fri: 8:00am – 7:00pm
+ <br> Sat: 9:00am – 5:00pm | Sun: Closed</span>
         </div>
         <div class="map-placeholder">
           <i class="fas fa-map-pin"></i> Seeta-Namugongo Rd — 24/7 ,Roadside support
@@ -552,7 +552,7 @@
             <input type="email" id="email" placeholder="Email address *" required>
           </div>
           <div class="form-group">
-            <input type="tel" id="phone" placeholder="Phone number">
+            <input type="tel" id="phone" placeholder="Phone number (WhatsApp preferred)">
           </div>
           <div class="form-group">
             <select id="serviceSelect">
@@ -567,10 +567,11 @@
           <div class="form-group">
             <textarea rows="3" id="message" placeholder="Additional info or preferred date/time..."></textarea>
           </div>
-          <button type="submit" class="btn form-submit">Send Request <i class="fas fa-paper-plane"></i></button>
+          <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+          <button type="button" id="emailBtn" class="btn form-submit" style="background:#4a5b5f; margin-left:8px;"><i class="fas fa-envelope"></i> Send via Email</button>
           <div id="formFeedback" class="form-message"></div>
         </form>
-        <p style="margin-top: 1rem; font-size:0.8rem; color:#5f7a7f;"><i class="fas fa-shield-alt"></i> We’ll get back to you within 2 hours.</p>
+        <p style="margin-top: 1rem; font-size:0.8rem; color:#5f7a7f;"><i class="fas fa-shield-alt"></i> We'll get back to you within 2 hours.</p>
       </div>
     </div>
   </div>
@@ -613,50 +614,98 @@
       }
     });
   });
-  
-  // Appointment form handler with simple validation & success feedback
+
+  // Appointment form — send via WhatsApp
   const form = document.getElementById('appointmentForm');
   const feedbackDiv = document.getElementById('formFeedback');
-  
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
+  const WHATSAPP_NUMBER = '256775738994'; // +256 775738994
+  const EMAIL_ADDRESS = 'elitegarageug@gmail.com';
+
+  function validateForm() {
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const service = document.getElementById('serviceSelect').value;
-    const message = document.getElementById('message').value.trim();
-    
+
     if (!name || !email) {
       feedbackDiv.style.color = "#c7254e";
       feedbackDiv.innerHTML = "<i class='fas fa-exclamation-circle'></i> Please fill in name and email address.";
-      return;
+      return false;
     }
     if (!email.includes('@') || !email.includes('.')) {
       feedbackDiv.style.color = "#c7254e";
       feedbackDiv.innerHTML = "<i class='fas fa-exclamation-circle'></i> Enter a valid email address.";
-      return;
+      return false;
     }
-    
-    // Simulate successful submission (no backend, just demo)
+    return true;
+  }
+
+  function buildMessage() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim() || 'N/A';
+    const service = document.getElementById('serviceSelect').value;
+    const message = document.getElementById('message').value.trim() || 'N/A';
+
+    return `*New Appointment Request*%0A%0A` +
+      `*Name:* ${encodeURIComponent(name)}%0A` +
+      `*Email:* ${encodeURIComponent(email)}%0A` +
+      `*Phone:* ${encodeURIComponent(phone)}%0A` +
+      `*Service:* ${encodeURIComponent(service)}%0A` +
+      `*Notes:* ${encodeURIComponent(message)}`;
+  }
+
+  // Submit via WhatsApp
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const name = document.getElementById('name').value.trim();
+    const service = document.getElementById('serviceSelect').value;
+    const msg = buildMessage();
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+    window.open(waUrl, '_blank');
+
     feedbackDiv.style.color = "#2b7a4b";
-    feedbackDiv.innerHTML = `<i class="fas fa-check-circle"></i> Thanks ${name}! We received your ${service} request. Our team will reach out to you shortly.`;
-    form.reset();  // reset all fields after demo
-    // Optionally keep optional phone filled but reset all for privacy demo
-    setTimeout(() => {
-      feedbackDiv.innerHTML = "";
-    }, 5000);
+    feedbackDiv.innerHTML = `<i class="fab fa-whatsapp"></i> WhatsApp opened! Thanks ${name} — your ${service} request is ready to send.`;
+    form.reset();
+    setTimeout(() => { feedbackDiv.innerHTML = ""; }, 8000);
   });
-  
+
+  // Submit via Email
+  document.getElementById('emailBtn').addEventListener('click', function() {
+    if (!validateForm()) return;
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim() || 'N/A';
+    const service = document.getElementById('serviceSelect').value;
+    const message = document.getElementById('message').value.trim() || 'N/A';
+
+    const subject = encodeURIComponent(`Appointment Request: ${service} - ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Phone: ${phone}\n` +
+      `Service: ${service}\n\n` +
+      `Additional Info:\n${message}`
+    );
+
+    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+
+    feedbackDiv.style.color = "#2b7a4b";
+    feedbackDiv.innerHTML = `<i class="fas fa-envelope"></i> Email draft opened! Thanks ${name} — your ${service} request is ready to send.`;
+    setTimeout(() => { feedbackDiv.innerHTML = ""; }, 8000);
+  });
+
   // Additional hover or interactive: any additional dynamic micro-interactions
-  // Add console info for garage tools
   console.log("Blitzfracht Elite Auto Workshop Website — Drive safe!");
-  
+
   // Small interactive promo for emergency call attention
   const callBtn = document.querySelector('.nav-links .btn-outline');
   if(callBtn) {
     callBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      alert("📞 Emergency roadside assistance: +256 201013209 \Available 24/7 for towing and urgent repairs.");
+      alert("📞 Emergency roadside assistance:\n+256 775738994 (WhatsApp)\+256 201013209\Available 24/7 for towing and urgent repairs.");
     });
   }
 </script>
