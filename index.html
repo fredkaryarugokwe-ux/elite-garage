@@ -4,6 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Blitzfracht Elite Auto Workshop | Premium Auto Care & Repair</title>
+  <meta name="description" content="Blitzfracht Elite Auto Workshop — Drive without compromise. Expert diagnostics, fast repairs, performance tuning & honest service. Seeta-Namugongo Rd, Misindye.">
+
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blitzfrachtelite.com/">
+  <meta property="og:title" content="Blitzfracht Elite Auto Workshop | Drive Without Compromise">
+  <meta property="og:description" content="Premium auto care & repair: diagnostics, brake repair, engine & transmission, and performance tuning. Book your appointment today!">
+  <meta property="og:image" content="blitzfracht-logo.jpg">
+  <meta property="og:image:secure_url" content="blitzfracht-logo.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Blitzfracht Elite Auto Workshop - Steering Wheel Logo & Tagline: Drive without compromise">
+  <meta property="og:site_name" content="Blitzfracht Elite Auto Workshop">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blitzfracht Elite Auto Workshop | Drive Without Compromise">
+  <meta name="twitter:description" content="Premium auto care & repair: diagnostics, brake repair, engine & transmission, and performance tuning. Book your appointment today!">
+  <meta name="twitter:image" content="blitzfracht-logo.jpg">
+  <meta name="twitter:image:alt" content="Blitzfracht Elite Auto Workshop Logo">
+
+  <!-- Theme Color & Favicon -->
+  <meta name="theme-color" content="#0a1f33">
+  <link rel="icon" type="image/jpeg" href="blitzfracht-logo.jpg">
+
   <!-- Google Fonts + Font Awesome 6 (free) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +46,7 @@
     body {
       font-family: 'Inter', sans-serif;
       background: #fbfbfb;
-      color: #1a2c2f;
+      color: #0a1f33;
       line-height: 1.4;
       scroll-behavior: smooth;
     }
@@ -32,34 +59,45 @@
 
     /* header / nav */
     .navbar {
-      background: #0b1b1e;
+      background: #0a1f33;
       color: white;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     }
     .nav-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      padding: 1rem 28px;
+      padding: 0.8rem 28px;
       max-width: 1280px;
       margin: 0 auto;
     }
     .logo {
-      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .logo img {
+      height: 42px;
+      width: auto;
+      border-radius: 6px;
     }
     .logo span {
-      color: #f4b942;
+      color: #25a2e8;
     }
     .nav-links {
       display: flex;
       gap: 2rem;
       list-style: none;
+      align-items: center;
     }
     .nav-links a {
       color: #edf2f4;
@@ -69,7 +107,7 @@
       font-size: 1rem;
     }
     .nav-links a:hover {
-      color: #f4b942;
+      color: #25a2e8;
     }
     .mobile-menu {
       display: none;
@@ -96,8 +134,8 @@
     /* buttons */
     .btn {
       display: inline-block;
-      background: #f4b942;
-      color: #0b1b1e;
+      background: #25a2e8;
+      color: #ffffff;
       font-weight: 700;
       padding: 0.8rem 2rem;
       border-radius: 40px;
@@ -110,31 +148,31 @@
     }
     .btn-outline {
       background: transparent;
-      border: 2px solid #f4b942;
-      color: #f4b942;
+      border: 2px solid #25a2e8;
+      color: #25a2e8;
     }
     .btn-outline:hover {
-      background: #f4b942;
-      color: #0b1b1e;
+      background: #25a2e8;
+      color: #ffffff;
     }
     .btn-dark {
-      background: #0b1b1e;
+      background: #0a1f33;
       color: white;
     }
     .btn-dark:hover {
-      background: #f4b942;
-      color: #0b1b1e;
+      background: #25a2e8;
+      color: #ffffff;
     }
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     }
 
     /* hero section */
     .hero {
-      background: linear-gradient(105deg, #0f292f 0%, #1e3e44 100%);
+      background: linear-gradient(105deg, #071626 0%, #0f2e4d 100%);
       color: white;
-      padding: 5rem 0 6rem;
+      padding: 4rem 0 5rem;
     }
     .hero-grid {
       display: flex;
@@ -162,17 +200,20 @@
       flex: 1;
       text-align: center;
     }
-    .hero-image i {
-      font-size: 12rem;
-      color: #f4b942;
-      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.2));
+    .hero-image img {
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+      border: 2px solid rgba(37, 162, 232, 0.35);
     }
     @media (max-width: 800px) {
       .hero-text h1 {
         font-size: 2.3rem;
       }
-      .hero-image i {
-        font-size: 8rem;
+      .hero-image img {
+        max-width: 260px;
       }
     }
 
@@ -185,7 +226,7 @@
       font-size: 2.2rem;
       font-weight: 800;
       margin-bottom: 1rem;
-      color: #0b1b1e;
+      color: #0a1f33;
     }
     .section-sub {
       text-align: center;
@@ -211,11 +252,11 @@
     .service-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 28px 40px rgba(0,0,0,0.07);
-      border-color: #f4b94270;
+      border-color: #25a2e870;
     }
     .service-icon {
       font-size: 2.8rem;
-      color: #f4b942;
+      color: #25a2e8;
       margin-bottom: 1rem;
     }
     .service-card h3 {
@@ -229,7 +270,7 @@
 
     /* about & mechanic team */
     .about-section {
-      background: #f0f4f5;
+      background: #f0f4f7;
     }
     .team-grid {
       display: flex;
@@ -248,23 +289,23 @@
     }
     .team-card i {
       font-size: 3.8rem;
-      background: #e9ecef;
+      background: #e9f2f8;
       padding: 1rem;
       border-radius: 60px;
-      color: #1e3e44;
+      color: #0a1f33;
     }
     .team-card h4 {
       margin: 1rem 0 0.3rem;
       font-size: 1.3rem;
     }
     .team-card p {
-      color: #f4b942;
+      color: #25a2e8;
       font-weight: 600;
     }
 
     /* promo banner */
     .promo-banner {
-      background: #0b1b1e;
+      background: #0a1f33;
       color: white;
       border-radius: 32px;
       padding: 2.5rem 2rem;
@@ -280,7 +321,7 @@
       font-weight: 700;
     }
     .promo-banner span {
-      color: #f4b942;
+      color: #25a2e8;
     }
 
     /* contact & form */
@@ -310,7 +351,7 @@
     }
     .contact-detail i {
       font-size: 1.8rem;
-      color: #f4b942;
+      color: #25a2e8;
       width: 40px;
     }
     .contact-form {
@@ -339,11 +380,11 @@
     }
     input:focus, textarea:focus, select:focus {
       outline: none;
-      border-color: #f4b942;
-      box-shadow: 0 0 0 2px #f4b94240;
+      border-color: #25a2e8;
+      box-shadow: 0 0 0 2px #25a2e840;
     }
     .form-submit {
-      background: #0b1b1e;
+      background: #0a1f33;
       color: white;
       width: auto;
       padding: 12px 28px;
@@ -359,14 +400,14 @@
 
     /* footer */
     footer {
-      background: #0b1b1e;
+      background: #0a1f33;
       color: #adb7ba;
       padding: 2.5rem 0;
       text-align: center;
       margin-top: 2rem;
     }
     .footer-social a {
-      color: #f4b942;
+      color: #25a2e8;
       font-size: 1.5rem;
       margin: 0 10px;
       transition: 0.2s;
@@ -376,7 +417,7 @@
       transform: scale(1.1);
     }
     hr {
-      border-color: #2e474e;
+      border-color: #1d3b59;
       margin: 1.5rem 0;
     }
 
@@ -389,12 +430,15 @@
       align-items: center;
       justify-content: center;
       margin: 1rem 0;
-      color: #2c3e44;
+      color: #0a1f33;
       font-weight: 500;
+      text-align: center;
+      padding: 1rem;
     }
     .map-placeholder i {
       font-size: 2rem;
       margin-right: 10px;
+      color: #25a2e8;
     }
     @media (max-width: 680px) {
       .container {
@@ -411,7 +455,10 @@
 <!-- Navigation -->
 <div class="navbar">
   <div class="nav-container">
-    <div class="logo"><span>Blitzfracht Elite Auto </span> Workshop</div>
+    <div class="logo">
+      <img src="blitzfracht-logo.jpg" alt="Blitzfracht Elite Auto Workshop Logo">
+      <div><span>Blitzfracht Elite</span> Auto Workshop</div>
+    </div>
     <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
@@ -428,12 +475,12 @@
   <div class="container hero-grid">
     <div class="hero-text">
       <h1>Precision Tuning, <br>Pure Performance</h1>
-      <p>Your trusted local garage — expert diagnostics, fast repairs, and honest service. From oil changes to engine overhauls, we keep you rolling safely.</p>
+      <p>Drive without compromise. Your trusted local garage — expert diagnostics, fast repairs, and honest service. From oil changes to engine overhauls, we keep you rolling safely.</p>
       <a href="#contact" class="btn">Book Appointment <i class="fas fa-arrow-right"></i></a>
       <a href="#services" class="btn-outline btn" style="margin-left: 12px;">Our Services</a>
     </div>
     <div class="hero-image">
-      <i class="fas fa-car-side"></i>
+      <img src="blitzfracht-logo.jpg" alt="Blitzfracht Elite Auto Workshop Logo - Drive without compromise">
     </div>
   </div>
 </section>
@@ -508,7 +555,7 @@
         <h3>First service? <span>10% OFF</span> for new customers</h3>
         <p style="opacity:0.85;">Mention "ELITE10" when booking your first repair or maintenance.</p>
       </div>
-      <a href="#contact" class="btn btn-dark" style="background:#f4b942; color:#0b1b1e;">Claim Discount →</a>
+      <a href="#contact" class="btn btn-dark" style="background:#25a2e8; color:#ffffff;">Claim Discount →</a>
     </div>
   </div>
 </section>
@@ -520,10 +567,10 @@
     <div class="section-sub">Schedule a visit, ask a question, or just drop by — we're here.</div>
     <div class="contact-flex">
       <div class="contact-info">
-        <h3><i class="fas fa-map-marker-alt" style="color:#f4b942;"></i> Our Garage</h3>
+        <h3><i class="fas fa-map-marker-alt" style="color:#25a2e8;"></i> Our Garage</h3>
         <div class="contact-detail">
           <i class="fas fa-location-dot"></i>
-          <span>Seeta-Namugongo Rd,Misindye</span>
+          <span>Seeta-Namugongo Rd, Misindye</span>
         </div>
         <div class="contact-detail">
           <i class="fas fa-phone-alt"></i>
@@ -539,7 +586,7 @@
  <br> Sat: 9:00am – 5:00pm | Sun: Closed</span>
         </div>
         <div class="map-placeholder">
-          <i class="fas fa-map-pin"></i> Seeta-Namugongo Rd — 24/7 ,Roadside support
+          <i class="fas fa-map-pin"></i> Seeta-Namugongo Rd — 24/7 Roadside support
         </div>
       </div>
       <div class="contact-form">
@@ -580,8 +627,10 @@
 <!-- Footer -->
 <footer>
   <div class="container">
-    <div class="logo" style="font-size:1.8rem; margin-bottom:0.5rem;"><span>Blitzfracht Elite</span> workshop</div>
-    <p>Reliable. Fast. Fair. Your local specialists for European, Asian & Domestic vehicles.</p>
+    <div class="logo" style="justify-content:center; font-size:1.4rem; margin-bottom:0.5rem;">
+      <span>Blitzfracht Elite</span> Auto Workshop
+    </div>
+    <p>Drive without compromise. Reliable. Fast. Fair. Your local specialists for European, Asian & Domestic vehicles.</p>
     <div class="footer-social">
       <a href="#"><i class="fab fa-facebook-f"></i></a>
       <a href="#"><i class="fab fa-instagram"></i></a>
@@ -589,7 +638,7 @@
       <a href="#"><i class="fab fa-youtube"></i></a>
     </div>
     <hr>
-    <p style="font-size:0.85rem;">&copy; 2025 bliztfracht Elite Auto Workshop — All rights reserved. <br> Built with <i class="fas fa-heart" style="color:#f4b942;"></i> for gearheads & daily drivers.</p>
+    <p style="font-size:0.85rem;">&copy; 2025 Blitzfracht Elite Auto Workshop — All rights reserved. <br> Built with <i class="fas fa-heart" style="color:#25a2e8;"></i> for gearheads & daily drivers.</p>
   </div>
 </footer>
 
@@ -697,7 +746,6 @@
     setTimeout(() => { feedbackDiv.innerHTML = ""; }, 8000);
   });
 
-  // Additional hover or interactive: any additional dynamic micro-interactions
   console.log("Blitzfracht Elite Auto Workshop Website — Drive safe!");
 
   // Small interactive promo for emergency call attention
@@ -705,7 +753,7 @@
   if(callBtn) {
     callBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      alert("📞 Emergency roadside assistance:\n+256 775738994 (WhatsApp)\+256 201013209\Available 24/7 for towing and urgent repairs.");
+      alert("📞 Emergency roadside assistance:\n+256 775738994 (WhatsApp)\n+256 201013209\nAvailable 24/7 for towing and urgent repairs.");
     });
   }
 </script>
