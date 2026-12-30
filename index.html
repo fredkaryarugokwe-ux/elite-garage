@@ -27,21 +27,18 @@
   <meta name="twitter:image" content="blitzfracht-logo.jpg">
   <meta name="twitter:image:alt" content="Blitzfracht Elite Auto Workshop Logo">
 
-  <!-- Theme Color & Favicon -->
+  <!-- Theme Color & Embedded SVG Favicon (No file needed) -->
   <meta name="theme-color" content="#0a1f33">
-  <link rel="icon" type="image/jpeg" href="blitzfracht-logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='400 10 200 200'%3E%3Crect width='1000' height='720' fill='%23071a33'/%3E%3Ccircle cx='500' cy='188' r='168' fill='none' stroke='%23a6b2bf' stroke-width='26'/%3E%3Cpath d='M370 130 Q420 95 460 70 L470 165 L370 190 Z' fill='%23128be0'/%3E%3Cpath d='M630 130 Q580 95 540 70 L530 165 L630 190 Z' fill='%23128be0'/%3E%3Cpath d='M450 280 L550 280 L545 356 L455 356 Z' fill='%23128be0'/%3E%3Cpath d='M405 190 Q500 120 595 190 Q580 280 500 295 Q420 280 405 190 Z' fill='%239aa6b4'/%3E%3Ccircle cx='500' cy='218' r='42' fill='%23071a33'/%3E%3Ccircle cx='500' cy='218' r='28' fill='%23cfd6de'/%3E%3C/svg%3E">
 
   <!-- Google Fonts + Font Awesome 6 (free) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -51,11 +48,7 @@
       scroll-behavior: smooth;
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
     /* header / nav */
     .navbar {
@@ -85,14 +78,16 @@
       color: #ffffff;
       text-transform: uppercase;
     }
-    .logo img {
-      height: 42px;
-      width: auto;
-      border-radius: 6px;
+    .logo .logo-mark {
+      height: 46px;
+      width: 46px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(37, 162, 232, 0.4);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
-    .logo span {
-      color: #25a2e8;
-    }
+    .logo span { color: #25a2e8; }
+
     .nav-links {
       display: flex;
       gap: 2rem;
@@ -106,14 +101,9 @@
       transition: 0.2s;
       font-size: 1rem;
     }
-    .nav-links a:hover {
-      color: #25a2e8;
-    }
-    .mobile-menu {
-      display: none;
-      font-size: 1.8rem;
-      cursor: pointer;
-    }
+    .nav-links a:hover { color: #25a2e8; }
+    .mobile-menu { display: none; font-size: 1.8rem; cursor: pointer; }
+
     @media (max-width: 768px) {
       .nav-links {
         display: none;
@@ -123,12 +113,8 @@
         gap: 1rem;
         padding: 1.5rem 0 1rem;
       }
-      .nav-links.show {
-        display: flex;
-      }
-      .mobile-menu {
-        display: block;
-      }
+      .nav-links.show { display: flex; }
+      .mobile-menu { display: block; }
     }
 
     /* buttons */
@@ -151,22 +137,10 @@
       border: 2px solid #25a2e8;
       color: #25a2e8;
     }
-    .btn-outline:hover {
-      background: #25a2e8;
-      color: #ffffff;
-    }
-    .btn-dark {
-      background: #0a1f33;
-      color: white;
-    }
-    .btn-dark:hover {
-      background: #25a2e8;
-      color: #ffffff;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    }
+    .btn-outline:hover { background: #25a2e8; color: #ffffff; }
+    .btn-dark { background: #0a1f33; color: white; }
+    .btn-dark:hover { background: #25a2e8; color: #ffffff; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
 
     /* hero section */
     .hero {
@@ -181,9 +155,7 @@
       justify-content: space-between;
       gap: 2rem;
     }
-    .hero-text {
-      flex: 1;
-    }
+    .hero-text { flex: 1; }
     .hero-text h1 {
       font-size: 3.2rem;
       font-weight: 800;
@@ -196,31 +168,24 @@
       opacity: 0.9;
       max-width: 550px;
     }
-    .hero-image {
-      flex: 1;
-      text-align: center;
-    }
-    .hero-image img {
-      max-width: 320px;
+    .hero-image { flex: 1; text-align: center; }
+    .hero-logo-svg {
+      max-width: 360px;
       width: 100%;
       height: auto;
       border-radius: 18px;
       box-shadow: 0 18px 36px rgba(0,0,0,0.45);
       border: 2px solid rgba(37, 162, 232, 0.35);
+      display: block;
+      margin: 0 auto;
     }
     @media (max-width: 800px) {
-      .hero-text h1 {
-        font-size: 2.3rem;
-      }
-      .hero-image img {
-        max-width: 260px;
-      }
+      .hero-text h1 { font-size: 2.3rem; }
+      .hero-logo-svg { max-width: 280px; }
     }
 
     /* featured services */
-    .section {
-      padding: 5rem 0;
-    }
+    .section { padding: 5rem 0; }
     .section-title {
       text-align: center;
       font-size: 2.2rem;
@@ -254,24 +219,12 @@
       box-shadow: 0 28px 40px rgba(0,0,0,0.07);
       border-color: #25a2e870;
     }
-    .service-icon {
-      font-size: 2.8rem;
-      color: #25a2e8;
-      margin-bottom: 1rem;
-    }
-    .service-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .service-card p {
-      color: #3e5a5f;
-      font-size: 0.95rem;
-    }
+    .service-icon { font-size: 2.8rem; color: #25a2e8; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .service-card p { color: #3e5a5f; font-size: 0.95rem; }
 
     /* about & mechanic team */
-    .about-section {
-      background: #f0f4f7;
-    }
+    .about-section { background: #f0f4f7; }
     .team-grid {
       display: flex;
       flex-wrap: wrap;
@@ -294,14 +247,8 @@
       border-radius: 60px;
       color: #0a1f33;
     }
-    .team-card h4 {
-      margin: 1rem 0 0.3rem;
-      font-size: 1.3rem;
-    }
-    .team-card p {
-      color: #25a2e8;
-      font-weight: 600;
-    }
+    .team-card h4 { margin: 1rem 0 0.3rem; font-size: 1.3rem; }
+    .team-card p { color: #25a2e8; font-weight: 600; }
 
     /* promo banner */
     .promo-banner {
@@ -316,13 +263,8 @@
       gap: 1rem;
       margin-bottom: 3rem;
     }
-    .promo-banner h3 {
-      font-size: 1.8rem;
-      font-weight: 700;
-    }
-    .promo-banner span {
-      color: #25a2e8;
-    }
+    .promo-banner h3 { font-size: 1.8rem; font-weight: 700; }
+    .promo-banner span { color: #25a2e8; }
 
     /* contact & form */
     .contact-flex {
@@ -339,21 +281,14 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.02);
       border: 1px solid #e2e8f0;
     }
-    .contact-info h3 {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-    }
+    .contact-info h3 { font-size: 1.6rem; margin-bottom: 1rem; }
     .contact-detail {
       display: flex;
       align-items: center;
       gap: 1rem;
       margin: 1.5rem 0;
     }
-    .contact-detail i {
-      font-size: 1.8rem;
-      color: #25a2e8;
-      width: 40px;
-    }
+    .contact-detail i { font-size: 1.8rem; color: #25a2e8; width: 40px; }
     .contact-form {
       flex: 1;
       background: white;
@@ -362,9 +297,7 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.02);
       border: 1px solid #e2e8f0;
     }
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
+    .form-group { margin-bottom: 1.2rem; }
     input, textarea, select {
       width: 100%;
       padding: 12px 18px;
@@ -374,10 +307,7 @@
       font-size: 1rem;
       transition: 0.2s;
     }
-    textarea {
-      border-radius: 24px;
-      resize: vertical;
-    }
+    textarea { border-radius: 24px; resize: vertical; }
     input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: #25a2e8;
@@ -392,11 +322,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .form-message {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
+    .form-message { margin-top: 1rem; font-size: 0.9rem; font-weight: 500; }
 
     /* footer */
     footer {
@@ -413,15 +339,9 @@
       transition: 0.2s;
       display: inline-block;
     }
-    .footer-social a:hover {
-      transform: scale(1.1);
-    }
-    hr {
-      border-color: #1d3b59;
-      margin: 1.5rem 0;
-    }
+    .footer-social a:hover { transform: scale(1.1); }
+    hr { border-color: #1d3b59; margin: 1.5rem 0; }
 
-    /* map placeholder & utility */
     .map-placeholder {
       background: #dfe6e9;
       border-radius: 24px;
@@ -435,28 +355,149 @@
       text-align: center;
       padding: 1rem;
     }
-    .map-placeholder i {
-      font-size: 2rem;
-      margin-right: 10px;
-      color: #25a2e8;
-    }
+    .map-placeholder i { font-size: 2rem; margin-right: 10px; color: #25a2e8; }
+
     @media (max-width: 680px) {
-      .container {
-        padding: 0 20px;
-      }
-      .section {
-        padding: 3rem 0;
-      }
+      .container { padding: 0 20px; }
+      .section { padding: 3rem 0; }
     }
   </style>
 </head>
 <body>
 
+<!-- Embedded SVG Logo Definition (No external file needed) -->
+<svg width="0" height="0" style="position:absolute; overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- Metallic ring gradient -->
+    <linearGradient id="metalRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b96a4"/>
+      <stop offset="28%" stop-color="#cfd6de"/>
+      <stop offset="52%" stop-color="#7c8794"/>
+      <stop offset="78%" stop-color="#c4ccd4"/>
+      <stop offset="100%" stop-color="#66717f"/>
+    </linearGradient>
+
+    <!-- Blue spoke gradient -->
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1ca3f7"/>
+      <stop offset="55%" stop-color="#0d85e0"/>
+      <stop offset="100%" stop-color="#0968b8"/>
+    </linearGradient>
+
+    <!-- Center hub metallic gradient -->
+    <linearGradient id="hubGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d7dee6"/>
+      <stop offset="55%" stop-color="#aeb9c5"/>
+      <stop offset="100%" stop-color="#7d8895"/>
+    </linearGradient>
+
+    <!-- Center cap radial gradient -->
+    <radialGradient id="capGrad" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#c6cfd8"/>
+      <stop offset="100%" stop-color="#7f8a96"/>
+    </radialGradient>
+
+    <!-- Subtle grid pattern -->
+    <pattern id="bgGrid" width="62.5" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 62.5 0 L 0 0 0 60" fill="none" stroke="#0e2746" stroke-width="1.4"/>
+    </pattern>
+
+    <!-- Clip for inner wheel -->
+    <clipPath id="wheelInnerClip">
+      <circle cx="500" cy="188" r="158"/>
+    </clipPath>
+
+    <!-- Full Blitzfracht Elite Logo Symbol -->
+    <symbol id="blitzfracht-logo" viewBox="0 0 1000 720">
+      <!-- Navy Background + Grid -->
+      <rect width="1000" height="720" fill="#071a33"/>
+      <rect width="1000" height="720" fill="url(#bgGrid)"/>
+
+      <!-- Steering Wheel -->
+      <g>
+        <!-- Inner dark background -->
+        <circle cx="500" cy="188" r="160" fill="#071a33"/>
+
+        <!-- Blue Interior Wings & Bottom Spoke (clipped inside wheel) -->
+        <g clip-path="url(#wheelInnerClip)">
+          <!-- Upper-left blue wing -->
+          <path d="M 355 120 Q 405 75 445 48 L 460 162 L 355 195 Z" fill="url(#blueGrad)"/>
+          <!-- Upper-right blue wing -->
+          <path d="M 645 120 Q 595 75 555 48 L 540 162 L 645 195 Z" fill="url(#blueGrad)"/>
+          <!-- Left spoke bridge -->
+          <path d="M 345 165 L 445 172 L 430 230 L 345 225 Z" fill="url(#blueGrad)"/>
+          <!-- Right spoke bridge -->
+          <path d="M 655 165 L 555 172 L 570 230 L 655 225 Z" fill="url(#blueGrad)"/>
+          <!-- Bottom blue spoke -->
+          <path d="M 452 285 L 548 285 L 542 365 L 458 365 Z" fill="url(#blueGrad)"/>
+
+          <!-- Dark navy spoke accent lines -->
+          <path d="M 352 162 Q 400 172 438 182" fill="none" stroke="#071a33" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 648 162 Q 600 172 562 182" fill="none" stroke="#071a33" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <!-- White dashed road line at top center -->
+        <g fill="#ffffff">
+          <rect x="495" y="52" width="10" height="14" rx="2"/>
+          <rect x="495" y="74" width="10" height="15" rx="2"/>
+          <rect x="495" y="97" width="10" height="15" rx="2"/>
+          <rect x="495" y="120" width="10" height="16" rx="2"/>
+        </g>
+
+        <!-- Center Hub Shield -->
+        <path d="M 402 196 Q 408 168 442 166 L 558 166 Q 592 168 598 196 Q 592 250 552 282 Q 525 300 500 300 Q 475 300 448 282 Q 408 250 402 196 Z"
+              fill="url(#hubGrad)" stroke="#071a33" stroke-width="5"/>
+
+        <!-- Hub Dark Ring + Silver Cap -->
+        <circle cx="500" cy="218" r="42" fill="#071a33"/>
+        <circle cx="500" cy="218" r="29" fill="url(#capGrad)" stroke="#5e6976" stroke-width="2"/>
+
+        <!-- Outer Metallic Steering Ring -->
+        <circle cx="500" cy="188" r="170" fill="none" stroke="url(#metalRing)" stroke-width="26"/>
+        <!-- Ring Bevel Highlights -->
+        <circle cx="500" cy="188" r="181" fill="none" stroke="#dce3eb" stroke-width="1.5" opacity="0.55"/>
+        <circle cx="500" cy="188" r="158" fill="none" stroke="#051326" stroke-width="2.5"/>
+      </g>
+
+      <!-- Main Brand Title -->
+      <text x="500" y="548"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="'Inter', 'Arial Black', Impact, sans-serif"
+            font-weight="900"
+            font-size="104"
+            letter-spacing="1.5">BLITZFRACHT ELITE</text>
+
+      <!-- Subtitle: AUTO WORKSHOP -->
+      <text x="500" y="630"
+            text-anchor="middle"
+            fill="#1e9be8"
+            font-family="'Inter', Arial, sans-serif"
+            font-weight="700"
+            font-size="62"
+            letter-spacing="19">AUTO WORKSHOP</text>
+
+      <!-- Tagline: Drive without compromise -->
+      <text x="500" y="704"
+            text-anchor="middle"
+            fill="#1e9be8"
+            font-family="'Inter', Arial, sans-serif"
+            font-weight="800"
+            font-size="44"
+            letter-spacing="-0.5">Drive without compromise</text>
+    </symbol>
+  </defs>
+</svg>
+
 <!-- Navigation -->
 <div class="navbar">
   <div class="nav-container">
     <div class="logo">
-      <img src="blitzfracht-logo.jpg" alt="Blitzfracht Elite Auto Workshop Logo">
+      <!-- Embedded Steering Wheel Mark in Navbar -->
+      <svg class="logo-mark" viewBox="315 15 370 346" aria-label="Blitzfracht Elite Logo">
+        <use href="#blitzfracht-logo"></use>
+      </svg>
       <div><span>Blitzfracht Elite</span> Auto Workshop</div>
     </div>
     <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
@@ -480,7 +521,10 @@
       <a href="#services" class="btn-outline btn" style="margin-left: 12px;">Our Services</a>
     </div>
     <div class="hero-image">
-      <img src="blitzfracht-logo.jpg" alt="Blitzfracht Elite Auto Workshop Logo - Drive without compromise">
+      <!-- Full Embedded Logo on Hero -->
+      <svg class="hero-logo-svg" viewBox="0 0 1000 720" role="img" aria-label="Blitzfracht Elite Auto Workshop — Drive without compromise">
+        <use href="#blitzfracht-logo"></use>
+      </svg>
     </div>
   </div>
 </section>
@@ -667,7 +711,7 @@
   // Appointment form — send via WhatsApp
   const form = document.getElementById('appointmentForm');
   const feedbackDiv = document.getElementById('formFeedback');
-  const WHATSAPP_NUMBER = '256775738994'; // +256 775738994
+  const WHATSAPP_NUMBER = '256775738994';
   const EMAIL_ADDRESS = 'elitegarageug@gmail.com';
 
   function validateForm() {
@@ -748,7 +792,7 @@
 
   console.log("Blitzfracht Elite Auto Workshop Website — Drive safe!");
 
-  // Small interactive promo for emergency call attention
+  // Emergency call alert
   const callBtn = document.querySelector('.nav-links .btn-outline');
   if(callBtn) {
     callBtn.addEventListener('click', (e) => {
